@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGERTON PAPERS HUB</title>
+<style>
+body{margin:0;background:#0f0f0f;color:#fff;font-family:Arial;text-align:center}
+header{background:#006400;padding:25px 15px}
+header h1{margin:0;font-size:32px}
+header p{color:#ffcc00;font-weight:bold}
+input{width:90%;max-width:420px;padding:15px;border-radius:10px;border:none;font-size:16px;margin-top:15px}
+button{padding:10px 15px;margin:5px;border:none;border-radius:20px;background:#222;color:#fff;cursor:pointer}
+button.active{background:#ffcc00;color:#111;font-weight:bold}
+.card{background:#1c1c1c;margin:12px auto;padding:15px;border-radius:12px;max-width:440px;text-align:left}
+.tag{background:#006400;padding:3px 8px;border-radius:10px;font-size:12px}
+.upload{background:#ffcc00;color:#111;padding:20px;border-radius:15px;max-width:440px;margin:15px auto}
+.upload button{background:#111;color:#ffcc00;padding:15px 25px;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 EGERTON PAPERS HUB</h1>
+<p>ALL COURSES • CATs + PAST PAPERS • By FRANK MD</p>
+</header>
+
+<input id="searchBox" onkeyup="filterPapers()" placeholder="🔍 Search e.g. BACT 412, Nursing, BIT 111...">
+
+<div>
+<button class="active" onclick="showAll(this)">ALL</button>
+<button onclick="filterCourse('BCom',this)">BCom</button>
+<button onclick="filterCourse('IT',this)">IT / CS</button>
+<button onclick="filterCourse('Education',this)">Education</button>
+<button onclick="filterCourse('Nursing',this)">Nursing / Med</button>
+<button onclick="filterCourse('Agriculture',this)">Agriculture</button>
+<button onclick="filterCourse('Engineering',this)">Engineering</button>
+</div>
+
+<div class="upload">
+<h3>📤 HAVE A PAPER? UPLOAD IT!</h3>
+<p>Upload for ANY course. Help your coursemates!</p>
+<button>UPLOAD PAPER NOW</button>
+</div>
+
+<div id="papers">
+<div class="card" data-course="BCom"><h3>BACT 412 - Financial Auditing</h3><p><span class="tag">BCom</span> Year 3 Sem 2 • CAT 2 • March 2023</p><button>📄 DOWNLOAD PDF</button></div>
+<div class="card" data-course="IT"><h3>BIT 111 - Intro to ICT</h3><p><span class="tag">BSc IT</span> Year 1 Sem 1 • Past Paper • 2024</p><button>📄 DOWNLOAD PDF</button></div>
+<div class="card" data-course="Education"><h3>EDUC 201 - Philosophy of Education</h3><p><span class="tag">BEd</span> Year 2 Sem 1 • CAT 1 • 2024</p><button>📄 DOWNLOAD PDF</button></div>
+<div class="card" data-course="Nursing"><h3>NURS 211 - Human Anatomy</h3><p><span class="tag">Nursing</span> Year 2 Sem 1 • Past Paper • 2023</p><button>📄 DOWNLOAD PDF</button></div>
+<div class="card" data-course="Agriculture"><h3>AGBM 313 - Financial Accounting 2</h3><p><span class="tag">Agriculture</span> Year 3 Sem 2 • Past Paper • 2016</p><button>📄 DOWNLOAD PDF</button></div>
+<div class="card" data-course="Engineering"><h3>EEEN 567 - Satellite Engineering</h3><p><span class="tag">Engineering</span> Year 5 • CAT 1 • 2024</p><button>📄 DOWNLOAD PDF</button></div>
+</div>
+
+<footer style="padding:20px;color:#888;">© 2026 Egerton Papers Hub by FRANK MD</footer>
+
+<script>
+function filterCourse(c,btn){
+  document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#papers .card').forEach(card=>{
+    card.style.display = card.dataset.course===c ? 'block' : 'none';
+  });
+}
+function showAll(btn){
+  document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#papers .card').forEach(card=>card.style.display='block');
+}
+function filterPapers(){
+  let q=document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('#papers .card').forEach(card=>{
+    card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html> 
+
+
+
+
